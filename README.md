@@ -29,25 +29,4 @@ I turn threat research and raw telemetry into tested detections, evidence-backed
 
 Splunk · Wireshark · tshark · Sigma · MITRE ATT&CK · STIX 2.1 · Python · FastAPI · LangGraph · XGBoost · dbt · DuckDB · GitHub Actions
 
----
-
-<details>
-<summary><b>About this repository</b> (how the site is built and updated)</summary>
-
-This repo is the source of the portfolio site. It's a single static page with no framework, build step or dependencies.
-
-```
-index.html     layout, styling and rendering
-projects.js    all content: site details and the project list
-.nojekyll      serve files as-is
-```
-
-**Add a project:** copy an entry in `projects.js`, fill it in, and push. GitHub Pages republishes in a few minutes, and the case board, filters, roadmap and toolkit update on their own.
-
-**Preview locally:** open `index.html` in a browser.
-
-**Deployment:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
-
-Code: MIT. Project descriptions and write-ups © Joseph Wynn.
-
-</details>
+<sub>Portfolio site source: [joewynn/joewynn.github.io](https://github.com/joewynn/joewynn.github.io)</sub>
