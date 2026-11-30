@@ -28,11 +28,11 @@
 
 window.SITE = {
   name: "Joseph Wynn",
-  headline: "Detection engineering, network forensics and cyber risk",
+  headline: "Detection Engineering, Threat Hunting and Cyber Risk",
   intro: "I turn threat research and raw telemetry into tested detections, evidence-backed investigations, and risk figures a business can act on.",
   github: "https://github.com/joewynn",
-  linkedin: "",                 // e.g. "https://www.linkedin.com/in/your-handle"
-  email: "",                    // e.g. "you@example.com"
+  linkedin: "https://www.linkedin.com/in/joseph-mwangoka",      // e.g. "https://www.linkedin.com/in/your-handle"
+  email: "joseph.mwangoka@gmail.com",                    // e.g. "you@example.com"
   evidenceRepo: "https://github.com/joewynn/cyber-defense",
   evidenceLive: false,          // set to true once cyber-defense is public
   updated: "November 2026"
@@ -90,7 +90,7 @@ window.PROJECTS = [
     evidence: "",
     links: {
       repo: "https://github.com/joewynn/saasguard",
-      demo: "https://saasguard.up.railway.app/docs",
+      demo: "",
       docs: "https://joewynn.github.io/SaaSGuard/"
     }
   },
@@ -128,60 +128,21 @@ window.PROJECTS = [
     evidence: "",
     links: { repo: "", demo: "", docs: "" }
   },
-  {
-    id: "grand-river-hunts",
-    title: "Grand River Health Network: threat-hunt program",
-    short: "Healthcare hunt program",
-    category: "Detections",
-    status: "in-progress",
-    featured: false,
-    summary: "A hub-and-spoke hunting program for a multi-site healthcare network: CIM-normalised telemetry, four hypothesis-driven hunts, and a handover pipeline that keeps life-safety devices out of automatic containment.",
-    highlights: [
-      "Hunts for cross-clinic lateral movement, medical-device beaconing and kiosk drift",
-      "Clinical-impact tagging before any automated response",
-      "Next: run the hunts against real attack data and record the results"
-    ],
-    tools: ["Splunk", "CIM", "tstats", "MITRE ATT&CK"],
-    evidence: "detections/splunk",
-    links: { repo: "", demo: "", docs: "" }
-  },
-  {
-    id: "formbook-sigma",
-    title: "FormBook detections pipeline",
-    short: "FormBook Sigma rules",
-    category: "Detections",
-    status: "planned",
-    featured: false,
-    summary: "Sigma rules for the choke points in the FormBook attack flow, each tested in CI against true-positive and false-positive samples, with an ATT&CK coverage layer generated on every merge.",
-    highlights: [],
-    tools: ["Sigma", "GitHub Actions", "ATT&CK Navigator"],
-    evidence: "detections/sigma",
-    links: { repo: "", demo: "", docs: "" }
-  },
-  {
-    id: "llm-red-team",
-    title: "LLM red-team of the Vendor Risk Agent",
-    short: "LLM red-team",
-    category: "Apps",
-    status: "planned",
-    featured: false,
-    summary: "Adversarial evaluation of my own agent: indirect prompt injection planted in OSINT inputs, mapped to the OWASP LLM Top 10 and enforced as a CI gate.",
-    highlights: [],
-    tools: ["garak", "promptfoo", "OWASP LLM Top 10"],
-    evidence: "",
-    links: { repo: "", demo: "", docs: "" }
-  },
-  {
-    id: "botsv1-defacement",
-    title: "BOTSv1 web defacement investigation",
-    short: "BOTSv1 investigation",
+    {
+    id: "hackme-wlan",
+    title: "HackMe, Inc.: wireless LAN investigation",
+    short: "HackMe WLAN",
     category: "Write-ups",
-    status: "planned",
+    status: "complete",
     featured: false,
-    summary: "A full incident write-up of the Boss of the SOC v1 web defacement: scanning, brute force, upload and defacement, with a timeline, indicators and the detections that would have caught each step.",
-    highlights: [],
-    tools: ["Splunk", "SPL", "Sysmon"],
-    evidence: "writeups/botsv1-web-defacement",
+    summary: "An 802.11 forensics case: traced a sysadmin's dropped connections and admin lockout to a WEP key-recovery attack, then showed a spoofed-MAC station exchanging encrypted traffic with the access point's management interface.",
+    highlights: [
+      "Attack signature evidenced: fake auth, ARP replay, reason-7 floods",
+      "Sorted UTC timeline from an out-of-order capture",
+      "Facts separated from opinions, with tests for each hypothesis"
+    ],
+    tools: ["tcpdump", "tshark", "Wireshark"],
+    evidence: "writeups/hackme-wlan",
     links: { repo: "", demo: "", docs: "" }
   }
 ];
