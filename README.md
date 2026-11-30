@@ -1,62 +1,53 @@
-# joewynn.github.io
+# Joseph Wynn
 
-Portfolio site for **Joseph Wynn**: detection engineering, network forensics and cyber risk.
+**Detection engineering · Network forensics · Cyber risk**
 
-**Live site:** https://joewynn.github.io
-**Evidence repo:** [cyber-defense](https://github.com/joewynn/cyber-defense) (write-ups, detections, tests, risk models)
+I turn threat research and raw telemetry into tested detections, evidence-backed investigations, and risk figures a business can act on.
+
+🌐 **Portfolio:** [joewynn.github.io](https://joewynn.github.io)
 
 ---
 
-## What this is
+## Featured work
 
-A single-page static site. The page shows a case board of every project by category and status, the featured work, a filterable project list, a "Now building" roadmap, and a toolkit counted from the projects.
+| Project | What it shows |
+|---|---|
+| **FormBook phishing campaign: ATT&CK attack flow** | A real infostealer campaign modelled as a 47-step ATT&CK flow across 11 tactics, with dependencies, choke points and a confidence rating on every mapping |
+| **Vendor Risk Agent** | Agentic third-party risk monitoring: enrichment from NVD, EPSS, CISA KEV and SEC EDGAR, plus FAIR-aligned loss estimates |
+| **[SaaSGuard](https://github.com/joewynn/saasguard)** | Calibrated churn prediction with SHAP explanations and guarded AI summaries, deployed as a [live API](https://saasguard.up.railway.app/docs) |
+| **Ann's Rendezvous: PCAP investigation** | Network forensics: host attribution from DHCP, three emails and a hidden attachment rebuilt from a 2,487-frame capture |
+| **SentryFlow** | Real-time fraud decisions combining XGBoost and Isolation Forest, with rules risk managers can backtest before release |
 
-The site summarises each project. The full work lives in `cyber-defense` or in each project's own repository.
+## Now building
 
-## Structure
+- **Healthcare threat-hunt program** (in progress): hypothesis-driven Splunk hunts for a multi-site hospital network
+- **FormBook detections pipeline**: Sigma rules tested in CI, with an ATT&CK coverage layer
+- **LLM red-team of the Vendor Risk Agent**: indirect prompt-injection tests mapped to the OWASP LLM Top 10
+- **BOTSv1 investigation**: a full incident write-up of a web defacement
+
+## Toolkit
+
+Splunk · Wireshark · tshark · Sigma · MITRE ATT&CK · STIX 2.1 · Python · FastAPI · LangGraph · XGBoost · dbt · DuckDB · GitHub Actions
+
+---
+
+<details>
+<summary><b>About this repository</b> (how the site is built and updated)</summary>
+
+This repo is the source of the portfolio site. It's a single static page with no framework, build step or dependencies.
 
 ```
-.
-├── index.html     layout, styling and rendering (rarely edited)
-├── projects.js    all content: site details and the project list
-├── .nojekyll      serve files as-is, without a Jekyll build
-└── README.md
+index.html     layout, styling and rendering
+projects.js    all content: site details and the project list
+.nojekyll      serve files as-is
 ```
 
-No framework, no build step and no dependencies.
+**Add a project:** copy an entry in `projects.js`, fill it in, and push. GitHub Pages republishes in a few minutes, and the case board, filters, roadmap and toolkit update on their own.
 
-## Adding or updating a project
+**Preview locally:** open `index.html` in a browser.
 
-1. Open `projects.js`.
-2. Copy an existing entry in `PROJECTS`, paste it at the top, and fill in the fields.
-3. Commit and push. GitHub Pages republishes within a few minutes.
-
-```js
-{
-  id: "botsv1-defacement",              // unique slug, used for #links
-  title: "BOTSv1 web defacement investigation",
-  short: "BOTSv1 investigation",        // label on the case board
-  category: "Write-ups",                // new categories become new filters
-  status: "complete",                   // complete | in-progress | planned
-  featured: false,                      // true = top section (max 3)
-  summary: "One or two sentences: what it is and what it proves.",
-  highlights: ["Up to three", "short points"],
-  tools: ["Splunk", "SPL", "Sysmon"],
-  evidence: "writeups/botsv1-web-defacement",   // path in cyber-defense
-  links: { repo: "", demo: "", docs: "" }       // empty = button hidden
-}
-```
-
-Site details (name, headline, contact links, last-updated date) are in `SITE` at the top of the same file. Evidence links stay hidden until `evidenceLive` is set to `true`.
-
-## Running locally
-
-Open `index.html` in a browser. No server is needed.
-
-## Deployment
-
-GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
-
-## License
+**Deployment:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
 Code: MIT. Project descriptions and write-ups © Joseph Wynn.
+
+</details>
