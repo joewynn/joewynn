@@ -10,6 +10,8 @@ I turn threat research and raw telemetry into tested detections, evidence-backed
 
 ## Threat Hunting & Detection Engineering
 
+- **[Two clouds, one open door](https://github.com/joewynn/cyber-defense/blob/main/writeups/two-clouds-one-route/README.md)**: two small changes by two teams let an outside vendor travel from an office account, through Azure and GitHub, to a payment ledger in AWS. Hunted in a simulated company with BloodHound and shown to need both changes, with the key steps and four AWS controls checked in a live lab.
+  *Threat hunting · Attack paths · Cloud identity · CI/CD security*
 - **[Cold Room, Warm Night](https://github.com/joewynn/cyber-defense/blob/main/writeups/botsv4-incident-investigation/research-post.md)**: an overnight burst of Modbus writes to a cold-room PLC, traced to a remotely controlled engineering workstation and tested against rival explanations. A density model flagged the controlling session about 40 minutes before impact (on replay), a rule confirmed at impact, and risk-based alerting joined them into one page.
   *Threat hunting · OT / ICS · ML detection · Risk-based alerting*
 - **[Encoded PowerShell on a privileged workstation](https://github.com/joewynn/cyber-defense/blob/main/writeups/splunk-es-detection-to-response/README.md)**: a hash-only detection redesigned to score behaviour, then worked in Splunk ES 8.7 and SOAR from first finding to a blocked payload, with containment held for analyst approval.
@@ -43,4 +45,5 @@ I turn threat research and raw telemetry into tested detections, evidence-backed
 | **SIEM & detection** | Splunk SPL · Splunk ES (RBA) · Splunk MLTK · Detection unit tests |
 | **Telemetry & forensics** | Sysmon · Zeek · Modbus / OT · Wireshark / tshark · tcpdump |
 | **Intel, IR & automation** | MITRE ATT&CK (+ ICS) · STIX 2.1 / Attack Flow · Splunk SOAR · ACH |
+| **Cloud & identity** | BloodHound / Cypher · SharpHound / AzureHound · AWS IAM · Azure / Entra ID · Active Directory · GitHub Actions · Terraform |
 | **AI, ML & risk** | Python · XGBoost / Isolation Forest · LangGraph · FAIR / EPSS / KEV |
